@@ -98,6 +98,13 @@ a:focus-visible, button:focus-visible{
    ========================================================= */
 .topbar{
   position:sticky; top:0; z-index:200;
+  /* sin backdrop-filter/transform aquí: si lo tuviera, se convertiría en el
+     contenedor de sus descendientes position:fixed (el menú móvil) y
+     el menú dejaría de cubrir toda la pantalla. El efecto de vidrio
+     se aplica en :before para evitarlo. */
+}
+.topbar::before{
+  content:''; position:absolute; inset:0; z-index:-1;
   background:rgba(244,247,251,0.86);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
@@ -412,17 +419,25 @@ a:focus-visible, button:focus-visible{
    Mobile full-screen nav
    ========================================================= */
 @media (max-width:720px){
-  .navtoggle{ display:flex; }
+  .navtoggle{
+    display:flex; position:fixed; top:14px; right:20px; z-index:610;
+    background:var(--surface); box-shadow:var(--shadow-sm);
+  }
+  .navtoggle[aria-expanded="true"]{ background:transparent; border-color:rgba(255,255,255,0.35); }
+  .navtoggle[aria-expanded="true"] span{ background:#fff; }
   .mainnav{
-    position:fixed; inset:0; z-index:150;
+    position:fixed; inset:0; z-index:600;
     background:var(--navy-deep);
-    flex-direction:column; align-items:flex-start; justify-content:center;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
     padding:32px; gap:6px;
-    clip-path:circle(2% at calc(100% - 34px) 34px);
-    transition:clip-path .55s var(--ease);
+    opacity:0; visibility:hidden; transform:translateY(-12px);
+    transition:opacity .35s var(--ease), transform .4s var(--ease), visibility 0s linear .4s;
     pointer-events:none;
   }
-  .mainnav.is-open{ clip-path:circle(150% at calc(100% - 34px) 34px); pointer-events:auto; }
+  .mainnav.is-open{
+    opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto;
+    transition:opacity .35s var(--ease), transform .4s var(--ease), visibility 0s;
+  }
   .mainnav a{
     color:#fff; font-family:var(--font-display); font-size:26px; font-weight:700;
     padding:12px 4px; width:100%; border-bottom:1px solid rgba(255,255,255,0.08);
