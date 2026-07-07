@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tercer Bloque · Colegio Elim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress-rail" id="progressRail" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <img src="logo-elim.png" alt="Escudo del Liceo Cristiano de Estudios Avanzados Elim" class="brand-logo">
+      <span class="brand-text">Colegio <strong>Elim</strong></span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="Navegación principal">
+      <a href="#cronograma"><span>01</span>Cronograma</a>
+      <a href="#graduandos"><span>02</span>Graduandos</a>
+      <a href="#honor"><span>03</span>Cuadro de Honor</a>
+      <a href="#eleccion"><span>04</span>Elección Elim</a>
+    </nav>
+    <button class="navtoggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Tercer Bloque · Julio &ndash; Agosto</span>
+        <h1>Actividades y fechas<br>importantes del bloque</h1>
+        <p class="hero-sub">Un solo lugar para que maestros sepan qué viene, cuándo ocurre y quién lo lidera. Organizados en fe, constancia y excelencia &mdash; así avanzamos juntos como comunidad Elim.</p>
+        <div class="hero-actions">
+          <a href="#cronograma" class="btn btn-primary">Ver cronograma</a>
+          <a href="#honor" class="btn btn-ghost">Cuadro de Honor</a>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats" aria-label="Resumen del bloque">
+        <!-- rellenado por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CRONOGRAMA -->
+  <section class="section" id="cronograma">
+    <div class="section-head">
+      <span class="section-eyebrow">Julio &amp; Agosto</span>
+      <h2>Cronograma general</h2>
+      <p>Cada actividad tiene un color según su naturaleza: académico, comunicación, evento especial o talent show/elección.</p>
+    </div>
+
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar actividades">
+      <button class="filter-chip is-active" data-filter="todas">Todas</button>
+      <button class="filter-chip" data-filter="academico">Académico</button>
+      <button class="filter-chip" data-filter="evento">Eventos especiales</button>
+      <button class="filter-chip" data-filter="talent">Talent Show &amp; Elección</button>
+      <button class="filter-chip" data-filter="admin">Comunicación</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <!-- rellenado por JS -->
+    </div>
+  </section>
+
+  <!-- GRADUANDOS -->
+  <section class="section grad-section" id="graduandos">
+    <div class="grad-panel">
+      <div class="grad-head">
+        <span class="grad-icon" aria-hidden="true">🎓</span>
+        <div>
+          <span class="section-eyebrow grad-eyebrow">Sexto &middot; Graduandos</span>
+          <h2>Ruta hacia la práctica supervisada</h2>
+        </div>
+      </div>
+      <p class="grad-intro">Cuatro pasos que todo graduando debe tener marcados en su calendario. Toca un paso para ver el detalle.</p>
+
+      <div class="grad-progress" id="gradProgress">
+        <!-- rellenado por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CUADRO DE HONOR -->
+  <section class="section honor-section" id="honor">
+    <div class="section-head">
+      <span class="section-eyebrow">Concursos cívicos</span>
+      <h2>Cuadro de Honor</h2>
+      <p>35 puntos en juego repartidos entre seis concursos. Pasa el cursor sobre el anillo o la leyenda para ver el detalle.</p>
+    </div>
+
+    <div class="honor-grid honor-grid-solo">
+      <div class="honor-chart-card">
+        <div class="donut-wrap">
+          <svg id="honorDonut" viewBox="0 0 220 220" class="honor-donut" role="img" aria-label="Distribución de 35 puntos entre concursos cívicos">
+            <circle class="donut-track" cx="110" cy="110" r="92"></circle>
+          </svg>
+          <div class="honor-chart-total">
+            <span class="honor-total-num">35</span>
+            <span class="honor-total-label">puntos&nbsp;totales</span>
+          </div>
+          <div class="donut-tooltip" id="donutTooltip" role="status" aria-live="polite"></div>
+        </div>
+        <ul class="honor-legend" id="honorLegend"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELECCIÓN PRINCESITA Y SEÑORITA ELIM -->
+  <section class="section eleccion-section" id="eleccion">
+    <div class="section-head">
+      <span class="section-eyebrow">14 de agosto</span>
+      <h2>Elección Princesita y Señorita Elim</h2>
+      <p>Comisiones responsables de cada categoría de la gala. Toca una tarjeta para descubrir a las encargadas.</p>
+    </div>
+    <div class="comisiones-grid" id="comisionesGrid">
+      <!-- rellenado por JS -->
+    </div>
+  </section>
+
+</main>
+
+<footer class="sitefooter">
+  <img src="logo-elim.png" alt="" class="footer-logo" aria-hidden="true">
+  <p>Colegio Cristiano de Estudios Avanzados Elim &middot; Tercer Bloque &middot; San Lucas Sacatepéquez</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
